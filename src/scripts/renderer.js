@@ -339,6 +339,9 @@ const Renderer = (() => {
     const endPos = new THREE.Vector3(endPosData.x, startPos.y, endPosData.z);
     const arcHeight = 0.8;
     const duration = 400; // ms
+    // Use performance.now() timestamps so each animation owns its own
+    // independent timer — multiple simultaneous capture animations each get
+    // their own startTime and never interfere with each other's progress.
     const startTime = performance.now();
 
     // Update key tracking
