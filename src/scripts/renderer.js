@@ -11,7 +11,6 @@ const Renderer = (() => {
   let boardGroup = null;
   let piecesGroup = null;
   let highlightGroup = null;
-  let clock;
   let isAnimating = false;
 
   const SQUARE_SIZE = 1;
@@ -98,8 +97,6 @@ const Renderer = (() => {
     scene = new THREE.Scene();
     scene.background = new THREE.Color(0x1a1a2e);
     scene.fog = new THREE.Fog(0x1a1a2e, 20, 40);
-
-    clock = new THREE.Clock();
 
     // Camera
     camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
@@ -341,8 +338,8 @@ const Renderer = (() => {
     const endPosData = squarePosition(toRow, toCol, currentBoardSize);
     const endPos = new THREE.Vector3(endPosData.x, startPos.y, endPosData.z);
     const arcHeight = 0.8;
-    let t = 0;
-    const duration = 0.4;
+    const duration = 400; // ms
+    const startTime = performance.now();
 
     // Update key tracking
     delete pieceMeshes[key];
@@ -356,9 +353,8 @@ const Renderer = (() => {
       }
     });
 
-    function step() {
-      const delta = clock.getDelta();
-      t += delta / duration;
+    function step(now) {
+      const t = Math.min((now - startTime) / duration, 1);
       if (t >= 1) {
         mesh.position.copy(endPos);
         isAnimating = false;
@@ -383,13 +379,12 @@ const Renderer = (() => {
       return;
     }
 
-    let t = 0;
-    const duration = 0.3;
-    const startScale = mesh.scale.clone();
+    const duration = 300; // ms
+    const startTime = performance.now();
+    const startY = mesh.position.y;
 
-    function step() {
-      const delta = clock.getDelta();
-      t += delta / duration;
+    function step(now) {
+      const t = Math.min((now - startTime) / duration, 1);
       if (t >= 1) {
         piecesGroup.remove(mesh);
         delete pieceMeshes[key];
@@ -398,10 +393,12 @@ const Renderer = (() => {
       }
       const s = 1 - t;
       mesh.scale.set(s, s + t * 2, s);
-      mesh.position.y += delta * 3;
+      mesh.position.y = startY + t * 0.9;
       mesh.traverse(child => {
-        if (child.material) child.material.opacity = s;
-        if (child.material) child.material.transparent = true;
+        if (child.material) {
+          child.material.transparent = true;
+          child.material.opacity = s;
+        }
       });
       requestAnimationFrame(step);
     }
