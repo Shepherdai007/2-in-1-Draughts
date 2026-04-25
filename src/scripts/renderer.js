@@ -179,12 +179,7 @@ const Renderer = (() => {
 
     const intersects = raycaster.intersectObjects(allObjects, true);
     for (const hit of intersects) {
-      let obj = hit.object;
-      while (obj && !obj.userData.row !== undefined) {
-        if (obj.userData && (obj.userData.type === 'square' || obj.userData.type === 'piece' || obj.userData.type === 'highlight')) break;
-        obj = obj.parent;
-      }
-      // Walk up to find userData with row/col
+      // Walk up the object hierarchy to find userData with row/col
       let target = hit.object;
       while (target) {
         if (target.userData && typeof target.userData.row === 'number') {
