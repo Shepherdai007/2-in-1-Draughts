@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Background -->
+  <rect width="100" height="100" rx="18" fill="#1a1a2e"/>
+
+  <!-- Checkerboard pattern -->
+  <rect x="15" y="55" width="14" height="14" rx="2" fill="#6b4423" opacity="0.7"/>
+  <rect x="29" y="55" width="14" height="14" rx="2" fill="#f0d9b5" opacity="0.4"/>
+  <rect x="43" y="55" width="14" height="14" rx="2" fill="#6b4423" opacity="0.7"/>
+  <rect x="57" y="55" width="14" height="14" rx="2" fill="#f0d9b5" opacity="0.4"/>
+  <rect x="71" y="55" width="14" height="14" rx="2" fill="#6b4423" opacity="0.7"/>
+
+  <rect x="15" y="69" width="14" height="14" rx="2" fill="#f0d9b5" opacity="0.4"/>
+  <rect x="29" y="69" width="14" height="14" rx="2" fill="#6b4423" opacity="0.7"/>
+  <rect x="43" y="69" width="14" height="14" rx="2" fill="#f0d9b5" opacity="0.4"/>
+  <rect x="57" y="69" width="14" height="14" rx="2" fill="#6b4423" opacity="0.7"/>
+  <rect x="71" y="69" width="14" height="14" rx="2" fill="#f0d9b5" opacity="0.4"/>
+
+  <!-- Crown shape -->
+  <path d="M22 48 L32 28 L43 40 L50 22 L57 40 L68 28 L78 48 Z"
+        fill="#c9a227" stroke="#f1c40f" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Crown base -->
+  <rect x="20" y="47" width="60" height="8" rx="3" fill="#c9a227"/>
+
+  <!-- Crown gems -->
+  <circle cx="50" cy="27" r="4" fill="#e74c3c"/>
+  <circle cx="32" cy="31" r="3" fill="#3498db"/>
+  <circle cx="68" cy="31" r="3" fill="#27ae60"/>
+
+  <!-- Gold shine -->
+  <path d="M25 50 Q50 44 75 50" stroke="#f1c40f" stroke-width="1.5" fill="none" opacity="0.6"/>
+</svg>
