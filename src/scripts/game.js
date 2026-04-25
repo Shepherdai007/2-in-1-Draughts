@@ -204,8 +204,9 @@ const GameState = (() => {
 
       const movedPiece = { ...piece, row: cap.toRow, col: cap.toCol };
 
-      // Check if this move promotes to king (promotion happens mid-chain in draughts? No, only at end of turn)
-      // We don't promote mid-chain - piece stays regular/king as it was
+      // Per official International Draughts rules, a piece is NOT promoted mid-chain
+      // even if it passes through the back row. Promotion only happens at the end of
+      // the full turn. Kings retain their status throughout; regular pieces stay regular.
       newBoard[piece.row][piece.col] = null;
       newBoard[cap.toRow][cap.toCol] = movedPiece;
 

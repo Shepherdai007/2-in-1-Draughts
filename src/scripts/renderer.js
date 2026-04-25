@@ -325,6 +325,14 @@ const Renderer = (() => {
     }
   }
 
+  /**
+   * Animate a piece sliding from one square to another with an arc trajectory.
+   * @param {number} fromRow - Source row index
+   * @param {number} fromCol - Source column index
+   * @param {number} toRow - Destination row index
+   * @param {number} toCol - Destination column index
+   * @param {Function} onComplete - Callback invoked when the animation finishes
+   */
   function animatePieceMove(fromRow, fromCol, toRow, toCol, onComplete) {
     const key = fromRow + ',' + fromCol;
     const mesh = pieceMeshes[key];
