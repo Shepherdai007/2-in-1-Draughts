@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="KingsMarkers - Professional 3D Draughts & Checkers game. Play International Draughts (10×10) or American Checkers (8×8) against a smart AI." />
+  <meta name="theme-color" content="#c9a227" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KingsMarkers" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="KingsMarkers – 2-in-1 Draughts" />
+  <meta property="og:description" content="Professional 3D Draughts & Checkers game" />
+  <meta property="og:type" content="website" />
+
+  <title>KingsMarkers – 2-in-1 Draughts</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icons/icon.svg" />
+  <link rel="stylesheet" href="src/styles/main.css" />
+</head>
+<body>
+
+  <!-- ===== Intro Screen ===== -->
+  <div id="intro-screen">
+    <div class="logo-container">
+      <span class="logo-crown">♛</span>
+      <h1 class="logo-text">KingsMarkers</h1>
+      <p class="logo-subtitle">2-in-1 Professional Draughts</p>
+    </div>
+  </div>
+
+  <!-- ===== Menu Screen ===== -->
+  <div id="menu-screen" class="hidden">
+    <div class="menu-container">
+      <h1 class="menu-logo">♛ KingsMarkers</h1>
+      <p class="menu-subtitle">2-in-1 Professional Draughts</p>
+
+      <!-- Scoreboard -->
+      <div class="scoreboard">
+        <h3>📊 Scoreboard</h3>
+        <div class="score-grid">
+          <div></div>
+          <div class="header">Wins</div>
+          <div class="header">Losses</div>
+          <div class="header">Draws</div>
+
+          <div class="label">Draughts</div>
+          <div class="score-wins"   id="score-draughts-wins">0</div>
+          <div class="score-losses" id="score-draughts-losses">0</div>
+          <div class="score-draws"  id="score-draughts-draws">0</div>
+
+          <div class="label">Checkers</div>
+          <div class="score-wins"   id="score-checkers-wins">0</div>
+          <div class="score-losses" id="score-checkers-losses">0</div>
+          <div class="score-draws"  id="score-checkers-draws">0</div>
+        </div>
+      </div>
+
+      <!-- Difficulty -->
+      <p class="section-label">AI Difficulty</p>
+      <div class="diff-group">
+        <button class="btn-diff" data-diff="easy">Easy</button>
+        <button class="btn-diff active" data-diff="medium">Medium</button>
+        <button class="btn-diff" data-diff="hard">Hard</button>
+      </div>
+
+      <!-- Game Mode -->
+      <p class="section-label">Choose Game</p>
+      <button id="btn-play-draughts" class="btn-primary">♟ Play International Draughts (10×10)</button>
+      <button id="btn-play-checkers" class="btn-primary">⬤ Play American Checkers (8×8)</button>
+    </div>
+  </div>
+
+  <!-- ===== Game Screen ===== -->
+  <div id="game-screen" class="hidden">
+
+    <!-- HUD Sidebar -->
+    <div id="hud">
+      <div class="hud-logo">♛ KingsMarkers</div>
+
+      <!-- Turn Indicator -->
+      <div id="turn-indicator" class="turn-indicator player-turn">Your Turn</div>
+
+      <!-- Players -->
+      <div class="hud-section">
+        <h4>Players</h4>
+        <div class="player-row">
+          <div class="player-dot p1"></div>
+          <span class="player-label">You</span>
+          <span class="player-stats"><span id="p1-count">0</span> (<span id="p1-kings">0</span>♛)</span>
+        </div>
+        <div class="player-row">
+          <div class="player-dot p2"></div>
+          <span class="player-label">AI</span>
+          <span class="player-stats"><span id="p2-count">0</span> (<span id="p2-kings">0</span>♛)</span>
+        </div>
+      </div>
+
+      <!-- Game Info -->
+      <div class="hud-section">
+        <h4>Game Info</h4>
+        <div class="info-row">Mode: <span id="mode-display">–</span></div>
+        <div class="info-row">Difficulty: <span id="diff-display">–</span></div>
+      </div>
+
+      <!-- Rules reminder -->
+      <div class="hud-section">
+        <h4>Tips</h4>
+        <div class="info-row" style="line-height:1.5">Click a piece to select, then click a green square to move.<br/>Captures are mandatory.</div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="hud-buttons">
+        <button id="btn-new-game"    class="hud-btn">🔄 New Game</button>
+        <button id="btn-change-mode" class="hud-btn">📋 Menu</button>
+        <button id="btn-sound"       class="hud-btn">🔊 Sound</button>
+      </div>
+    </div>
+
+    <!-- Three.js Canvas -->
+    <canvas id="game-canvas" tabindex="0"></canvas>
+  </div>
+
+  <!-- ===== Game Over Overlay ===== -->
+  <div id="gameover-overlay" class="hidden">
+    <div class="gameover-modal">
+      <div id="gameover-title">Game Over</div>
+      <p id="gameover-message">The game has ended.</p>
+      <div class="gameover-buttons">
+        <button id="btn-play-again" class="btn-primary">🔄 Play Again</button>
+        <button id="btn-go-menu"    class="btn-secondary">📋 Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+          integrity="sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb"
+          crossorigin="anonymous"></script>
+  <script src="src/scripts/game.js"></script>
+  <script src="src/scripts/ai.js"></script>
+  <script src="src/scripts/renderer.js"></script>
+  <script src="src/scripts/audio.js"></script>
+  <script src="src/scripts/app.js"></script>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "KingsMarkers - 2-in-1 Draughts",
+  "short_name": "KingsMarkers",
+  "description": "Professional 3D Draughts & Checkers game. Play International Draughts (10×10) or American Checkers (8×8) against a smart AI.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a1a2e",
+  "theme_color": "#c9a227",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
